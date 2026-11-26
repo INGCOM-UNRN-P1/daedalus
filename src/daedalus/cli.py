@@ -81,10 +81,18 @@ def compile_cmd(
     dedup: bool = typer.Option(False, "--dedup", help="Suprimir advertencias repetitivas o en cascada."),
     pista: bool = typer.Option(False, "--pista", help="Modo pista (o P1_PISTA=1): el tipo de error y la función, sin la línea ni la corrección."),
     primero: bool = typer.Option(False, "--primer-error", "--explain-first", help="Mostrar solo el primer error con su causa raíz: los siguientes suelen ser consecuencia de ese."),
+    sanitize: bool = typer.Option(False, "--sanitize", help="Compilar instrumentado con AddressSanitizer y UBSan (-fsanitize=address,undefined -fno-omit-frame-pointer)."),
 ) -> None:
     """Compila código C con banderas estrictas de cátedra y traduce errores a español didáctico."""
-    extra_flags = flags.split() if flags else None
-    resultado = compilar_archivos(fuentes, binario_salida=output, flags_adicionales=extra_flags, compilador=compiler)
+    extra_flags = flags.split() if flags else []
+    if sanitize:
+        extra_flags.extend(["-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-g", "-O0"])
+    resultado = compilar_archivos(
+        fuentes,
+        binario_salida=output,
+        flags_adicionales=extra_flags or None,
+        compilador=compiler,
+    )
 
     if dedup and resultado.diagnosticos:
         resultado.diagnosticos, resultado.suprimidos = filter_and_deduplicate(resultado.diagnosticos)
