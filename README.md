@@ -103,7 +103,7 @@ daedalus doctor
 | `daedalus explain-opt` | Explica el comportamiento didáctico y los efectos de los niveles de optimización de GCC. |
 | `daedalus compile-commands` | Genera compile_commands.json para Language Servers (Clangd / VS Code / Neovim). |
 | `daedalus expand-macro` | Expande y desglosa macros anidadas paso a paso para traducir errores complejos. |
-| `daedalus history`, `daedalus stats` | Muestra el historial y estadísticas de errores frecuentes del estudiante. |
+| `daedalus history`, `daedalus stats` | Muestra el historial y estadísticas de errores frecuentes del estudiante o cohorte. |
 | `daedalus check-flags` | Audita las banderas de compilación y sugiere flags pedagógicos obligatorios faltantes. |
 | `daedalus suggest-flags` | Analiza un archivo fuente, log de errores o Makefile y sugiere flags de compilación/enlazado faltantes. |
 | `daedalus list-warnings`, `daedalus catalog` | Lista todas las advertencias y reglas pedagógicas documentadas en el catálogo de diagnósticos. |
