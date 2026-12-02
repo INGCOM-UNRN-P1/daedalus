@@ -10,7 +10,7 @@ from daedalus.core.translator import (
     traducir_linea_diagnostico,
 )
 
-__version__ = "0.2.0"
+__version__ = "2027-A.0"
 
 __all__ = [
     "__version__",
